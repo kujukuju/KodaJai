@@ -89,19 +89,20 @@ ShaderUniforms :: struct {
 }
 
 
-for_expansion :: (uniforms: *ShaderUniforms, body: Code, flags: For_Flags) #expand {
+for_expansion :: (uniforms: *ShaderUniforms, body: Code, flags: For_Flags, iterators: Scope, body_scope: Scope) #expand {
     #assert(!(flags & .REVERSE));
 
     for i: 0..get_count(uniforms) - 1 {
         #if flags & .POINTER {
-            `it: *ShaderUniform = *(uniforms.*[i]);
+            it: *ShaderUniform = *(uniforms.*[i]);
         } else {
-            `it: ShaderUniform = uniforms.*[i];
+            it: ShaderUniform = uniforms.*[i];
         }
 
-        `it_index := i;
+        it_index := i;
 
-        #insert body;
+        #scope_bind(iterators)(it, it_index);
+        #insert,scope(body_scope) body;
     }
 }
 

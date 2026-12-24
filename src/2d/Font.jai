@@ -187,20 +187,20 @@ load_characters :: (font: *Font, bytes: [] u8, pixel_height: int, character_set:
 
     glyph_data := *font.glyph_data;
 
-    alloc_next_gylph :: () -> [] u8, int #expand {
-        required_size := `glyph_data.count + `glyph_bytes;
-        while `glyph_data.allocated < required_size {
-            array_reserve(`glyph_data, max(`glyph_data.allocated * 2, `glyph_bytes));
+    alloc_next_gylph :: (caller := #scope_caller) -> [] u8, int #expand {
+        required_size := caller.glyph_data.count + caller.glyph_bytes;
+        while caller.glyph_data.allocated < required_size {
+            array_reserve(caller.glyph_data, max(caller.glyph_data.allocated * 2, caller.glyph_bytes));
         }
 
         next_glyph: [] u8;
-        next_glyph.data = `glyph_data.data + `glyph_data.count;
-        next_glyph.count = `glyph_bytes;
+        next_glyph.data = caller.glyph_data.data + caller.glyph_data.count;
+        next_glyph.count = caller.glyph_bytes;
         memset(next_glyph.data, 0, next_glyph.count);
 
-        data_index := `glyph_data.count;
+        data_index := caller.glyph_data.count;
 
-        `glyph_data.count += `glyph_bytes;
+        caller.glyph_data.count += caller.glyph_bytes;
 
         return next_glyph, data_index;
     }

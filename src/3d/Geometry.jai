@@ -497,7 +497,7 @@ get_vertices :: (geometry: Geometry, $preserve_faces: bool = false) -> GeometryV
     return GeometryVertices(preserve_faces).{geometry};
 }
 
-for_expansion :: (wrapper: GeometryVertices($preserve_faces), body: Code, flags: For_Flags) #expand {
+for_expansion :: (wrapper: GeometryVertices($preserve_faces), body: Code, flags: For_Flags, iterators: Scope, body_scope: Scope) #expand {
     #assert(!(flags & .REVERSE));
 
     stride := get_attribute_stride(wrapper.geometry);
@@ -505,26 +505,28 @@ for_expansion :: (wrapper: GeometryVertices($preserve_faces), body: Code, flags:
     #if preserve_faces {
         for i: 0..wrapper.geometry.indices.count - 1 {
             #if flags & .POINTER {
-                `it := cast(*Vector3) (wrapper.geometry.vertices.data + wrapper.geometry.indices[i] * stride);
+                it := cast(*Vector3) (wrapper.geometry.vertices.data + wrapper.geometry.indices[i] * stride);
             } else {
-                `it := (cast(*Vector3) (wrapper.geometry.vertices.data + wrapper.geometry.indices[i] * stride)).*;
+                it := (cast(*Vector3) (wrapper.geometry.vertices.data + wrapper.geometry.indices[i] * stride)).*;
             }
 
-            `it_index := i;
+            it_index := i;
 
-            #insert body;
+            #scope_bind(iterators)(it, it_index);
+            #insert,scope(body_scope) body;
         }
     } else {
         for i: 0..wrapper.geometry.vertices.count / stride - 1 {
             #if flags & .POINTER {
-                `it := cast(*Vector3) (wrapper.geometry.vertices.data + i * stride);
+                it := cast(*Vector3) (wrapper.geometry.vertices.data + i * stride);
             } else {
-                `it := (cast(*Vector3) (wrapper.geometry.vertices.data + i * stride)).*;
+                it := (cast(*Vector3) (wrapper.geometry.vertices.data + i * stride)).*;
             }
 
-            `it_index := i;
+            it_index := i;
 
-            #insert body;
+            #scope_bind(iterators)(it, it_index);
+            #insert,scope(body_scope) body;
         }
     }
 }

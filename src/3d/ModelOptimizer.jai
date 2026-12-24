@@ -39,7 +39,7 @@ sort_models_by_group_size :: (models: [] $T, $get_group: #type (model: *Renderab
     return SortedGroupIterator(T, get_group).{models};
 }
 
-for_expansion :: (iterator: SortedGroupIterator($T, $get_group), body: Code, flags: For_Flags) #expand {
+for_expansion :: (iterator: SortedGroupIterator($T, $get_group), body: Code, flags: For_Flags, iterators: Scope, body_scope: Scope) #expand {
     #assert(!(flags & .REVERSE));
     #assert(!(flags & .POINTER));
 
@@ -113,10 +113,11 @@ for_expansion :: (iterator: SortedGroupIterator($T, $get_group), body: Code, fla
         group_view.data = models.data + group_start;
         group_view.count = group_end_exclusive - group_start;
 
-        `it := group_view;
-        `it_index := group_model_count_index;
+        it := group_view;
+        it_index := group_model_count_index;
 
-        #insert body;
+        #scope_bind(iterators)(it, it_index);
+        #insert,scope(body_scope) body;
     }
 }
 

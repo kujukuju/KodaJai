@@ -205,7 +205,7 @@ get_vertices :: (model: *Model) -> ModelVertices {
     return ModelVertices.{model};
 }
 
-for_expansion :: (wrapper: ModelVertices, body: Code, flags: For_Flags) #expand {
+for_expansion :: (wrapper: ModelVertices, body: Code, flags: For_Flags, iterators: Scope, body_scope: Scope) #expand {
     #assert(!(flags & .REVERSE));
     #assert(!(flags & .POINTER));
 
@@ -217,10 +217,11 @@ for_expansion :: (wrapper: ModelVertices, body: Code, flags: For_Flags) #expand 
     vertex_count := geometry.vertices.count / stride;
     for i: 0..vertex_count - 1 {
         position := Vector3.{geometry.vertices[i * stride], geometry.vertices[i * stride + 1], geometry.vertices[i * stride + 2]};
-        `it := transform_point(transform, position);
-        `it_index := i;
+        it := transform_point(transform, position);
+        it_index := i;
 
-        #insert body;
+        #scope_bind(iterators)(it, it_index);
+        #insert,scope(body_scope) body;
     }
 }
 
@@ -235,7 +236,7 @@ get_triangles :: (model: *Model) -> ModelTriangles {
     return ModelTriangles.{model};
 }
 
-for_expansion :: (wrapper: ModelTriangles, body: Code, flags: For_Flags) #expand {
+for_expansion :: (wrapper: ModelTriangles, body: Code, flags: For_Flags, iterators: Scope, body_scope: Scope) #expand {
     #assert(!(flags & .REVERSE));
     #assert(!(flags & .POINTER));
 
@@ -259,10 +260,11 @@ for_expansion :: (wrapper: ModelTriangles, body: Code, flags: For_Flags) #expand
             transform_point(transform, position2),
             transform_point(transform, position3),
         };
-        `it := triangle;
-        `it_index := i;
+        it := triangle;
+        it_index := i;
 
-        #insert body;
+        #scope_bind(iterators)(it, it_index);
+        #insert,scope(body_scope) body;
     }
 }
 
