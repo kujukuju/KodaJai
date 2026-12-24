@@ -47,7 +47,7 @@ perf_tracker_output_file := "";
 //         -(defer) pop PARENT gpu queries
 
 #if PERF_TRACKER_ENABLED {
-    perf_track :: ($name: string, $gpu: bool = true) #expand {
+    perf_track :: ($name: string, $gpu: bool = true, caller := #scope_caller) #expand {
         #run tracker_allocated += 1;
 
         tracker_info := get_or_add_tracker(name);
@@ -59,7 +59,7 @@ perf_tracker_output_file := "";
         // start cpu
         // defer end cpu
         tracker_start_time := seconds_since_init();
-        `defer {
+        defer,scope(caller) {
             tracker_info := get_or_add_tracker(name);
             tracker_info.currently_tracking = false;
             tracker_indent -= 1;
@@ -74,7 +74,7 @@ perf_tracker_output_file := "";
             if parent_gpu_name {
                 glEndQuery(GL_TIME_ELAPSED);
             }
-            `defer {
+            defer,scope(caller) {
                 if parent_gpu_name {
                     parent_tracker_info := get_or_add_tracker(parent_gpu_name);
                     gpu_query: u32;
@@ -89,13 +89,13 @@ perf_tracker_output_file := "";
             glGenQueries(1, *gpu_query);
             glBeginQuery(GL_TIME_ELAPSED, gpu_query);
             array_add(*tracker_info.gpu_queries, gpu_query);
-            `defer {
+            defer,scope(caller) {
                 glEndQuery(GL_TIME_ELAPSED);
             }
 
             // push pop parent gpu queries
             tracker_current_gpu_name = name;
-            `defer tracker_current_gpu_name = parent_gpu_name;
+            defer,scope(caller) tracker_current_gpu_name = parent_gpu_name;
         }
     }
 

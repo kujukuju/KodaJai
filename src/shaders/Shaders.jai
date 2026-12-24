@@ -708,7 +708,7 @@ release_texture_slot :: (buffer: u32) {
     }
 }
 
-glBindTextureTemporary :: (texture_type: u32, buffer: u32) #expand {
+glBindTextureTemporary :: (texture_type: u32, buffer: u32, caller := #scope_caller) #expand {
     last_2d_texture: s32;
     last_3d_texture: s32;
     last_cube_map_texture: s32;
@@ -717,10 +717,10 @@ glBindTextureTemporary :: (texture_type: u32, buffer: u32) #expand {
     glGetIntegerv(GL_TEXTURE_BINDING_3D, *last_3d_texture);
     glGetIntegerv(GL_TEXTURE_BINDING_CUBE_MAP, *last_cube_map_texture);
     glGetIntegerv(GL_TEXTURE_BINDING_2D_ARRAY, *last_array_texture);
-    `defer glBindTexture(GL_TEXTURE_2D, cast(u32) last_2d_texture);
-    `defer glBindTexture(GL_TEXTURE_3D, cast(u32) last_3d_texture);
-    `defer glBindTexture(GL_TEXTURE_CUBE_MAP, cast(u32) last_cube_map_texture);
-    `defer glBindTexture(GL_TEXTURE_2D_ARRAY, cast(u32) last_array_texture);
+    defer,scope(caller) glBindTexture(GL_TEXTURE_2D, cast(u32) last_2d_texture);
+    defer,scope(caller) glBindTexture(GL_TEXTURE_3D, cast(u32) last_3d_texture);
+    defer,scope(caller) glBindTexture(GL_TEXTURE_CUBE_MAP, cast(u32) last_cube_map_texture);
+    defer,scope(caller) glBindTexture(GL_TEXTURE_2D_ARRAY, cast(u32) last_array_texture);
 
     glBindTexture(texture_type, buffer);
 }

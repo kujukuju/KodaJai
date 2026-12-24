@@ -449,7 +449,7 @@ create_uniform :: (name: FixedString(UNIFORM_LENGTH), value: [] s64) -> ShaderUn
     uniform: ShaderUniform;
     uniform.name = name;
     uniform.type = .Int1N;
-    uniform.int1n = NewArray(value.count, s32, initialized = false);
+    uniform.int1n = NewArray(value.count, s32, initialize = false);
     for i: 0..uniform.int1n.count - 1 {
         uniform.int1n[i] = xx value[i];
     }
@@ -485,7 +485,7 @@ create_uniform :: (name: FixedString(UNIFORM_LENGTH), value: [] Point2) -> Shade
     uniform: ShaderUniform;
     uniform.name = name;
     uniform.type = .Int2N;
-    uniform.int2n = NewArray(value.count, [2] s32, initialized = false);
+    uniform.int2n = NewArray(value.count, [2] s32, initialize = false);
     for i: 0..uniform.int2n.count - 1 {
         uniform.int2n[i][0] = xx value[i].x;
         uniform.int2n[i][1] = xx value[i].y;
@@ -506,7 +506,7 @@ create_uniform :: (name: FixedString(UNIFORM_LENGTH), value: [] [2] s64) -> Shad
     uniform: ShaderUniform;
     uniform.name = name;
     uniform.type = .Int2N;
-    uniform.int2n = NewArray(value.count, [2] s32, initialized = false);
+    uniform.int2n = NewArray(value.count, [2] s32, initialize = false);
     for i: 0..uniform.int2n.count - 1 {
         uniform.int2n[i][0] = xx value[i][0];
         uniform.int2n[i][1] = xx value[i][1];
@@ -545,7 +545,7 @@ create_uniform :: (name: FixedString(UNIFORM_LENGTH), value: [] Point3) -> Shade
     uniform: ShaderUniform;
     uniform.name = name;
     uniform.type = .Int3N;
-    uniform.int3n = NewArray(value.count, [3] s32, initialized = false);
+    uniform.int3n = NewArray(value.count, [3] s32, initialize = false);
     for i: 0..uniform.int3n.count - 1 {
         uniform.int3n[i][0] = xx value[i].x;
         uniform.int3n[i][1] = xx value[i].y;
@@ -568,7 +568,7 @@ create_uniform :: (name: FixedString(UNIFORM_LENGTH), value: [] [3] s64) -> Shad
     uniform: ShaderUniform;
     uniform.name = name;
     uniform.type = .Int3N;
-    uniform.int3n = NewArray(value.count, [3] s32, initialized = false);
+    uniform.int3n = NewArray(value.count, [3] s32, initialize = false);
     for i: 0..uniform.int3n.count - 1 {
         uniform.int3n[i][0] = xx value[i][0];
         uniform.int3n[i][1] = xx value[i][1];
@@ -605,7 +605,7 @@ create_uniform :: (name: FixedString(UNIFORM_LENGTH), value: [] Point4) -> Shade
     uniform: ShaderUniform;
     uniform.name = name;
     uniform.type = .Int4N;
-    uniform.int4n = NewArray(value.count, [4] s32, initialized = false);
+    uniform.int4n = NewArray(value.count, [4] s32, initialize = false);
     for i: 0..uniform.int4n.count - 1 {
         uniform.int4n[i][0] = xx value[i].x;
         uniform.int4n[i][1] = xx value[i].y;
@@ -630,7 +630,7 @@ create_uniform :: (name: FixedString(UNIFORM_LENGTH), value: [] [4] s64) -> Shad
     uniform: ShaderUniform;
     uniform.name = name;
     uniform.type = .Int4N;
-    uniform.int4n = NewArray(value.count, [4] s32, initialized = false);
+    uniform.int4n = NewArray(value.count, [4] s32, initialize = false);
     for i: 0..uniform.int4n.count - 1 {
         uniform.int4n[i][0] = xx value[i][0];
         uniform.int4n[i][1] = xx value[i][1];
@@ -668,7 +668,7 @@ create_uniform :: (name: FixedString(UNIFORM_LENGTH), value: [] u64) -> ShaderUn
     uniform: ShaderUniform;
     uniform.name = name;
     uniform.type = .UInt1N;
-    uniform.uint1n = NewArray(value.count, u32, initialized = false);
+    uniform.uint1n = NewArray(value.count, u32, initialize = false);
     for i: 0..uniform.uint1n.count - 1 {
         uniform.uint1n[i] = xx value[i];
     }
@@ -704,7 +704,7 @@ create_uniform :: (name: FixedString(UNIFORM_LENGTH), value: [] [2] u64) -> Shad
     uniform: ShaderUniform;
     uniform.name = name;
     uniform.type = .UInt2N;
-    uniform.uint2n = NewArray(value.count, [2] u32, initialized = false);
+    uniform.uint2n = NewArray(value.count, [2] u32, initialize = false);
     for i: 0..uniform.uint2n.count - 1 {
         uniform.uint2n[i][0] = xx value[i][0];
         uniform.uint2n[i][1] = xx value[i][1];
@@ -742,7 +742,7 @@ create_uniform :: (name: FixedString(UNIFORM_LENGTH), value: [] [3] u64) -> Shad
     uniform: ShaderUniform;
     uniform.name = name;
     uniform.type = .UInt3N;
-    uniform.uint3n = NewArray(value.count, [3] u32, initialized = false);
+    uniform.uint3n = NewArray(value.count, [3] u32, initialize = false);
     for i: 0..uniform.uint3n.count - 1 {
         uniform.uint3n[i][0] = xx value[i][0];
         uniform.uint3n[i][1] = xx value[i][1];
@@ -782,7 +782,7 @@ create_uniform :: (name: FixedString(UNIFORM_LENGTH), value: [] [4] u64) -> Shad
     uniform: ShaderUniform;
     uniform.name = name;
     uniform.type = .UInt4N;
-    uniform.uint4n = NewArray(value.count, [4] u32, initialized = false);
+    uniform.uint4n = NewArray(value.count, [4] u32, initialize = false);
     for i: 0..uniform.uint4n.count - 1 {
         uniform.uint4n[i][0] = xx value[i][0];
         uniform.uint4n[i][1] = xx value[i][1];
@@ -894,7 +894,7 @@ create_uniform :: (name: FixedString(UNIFORM_LENGTH), value: CubemapTexture) -> 
 //     uniform: ShaderUniform;
 //     uniform.name = create_fixed_string(name, 64);
 //     uniform.type = .TextureN;
-//     uniform.uint1n = NewArray(value.count, u32, initialized = false);
+//     uniform.uint1n = NewArray(value.count, u32, initialize = false);
 //     for i: 0..value.count - 1 {
 //         uniform.uint1n[i] = value[i].buffer;
 //     }
@@ -951,7 +951,7 @@ array_copy_memory :: (arr: [] $T, $N: Type) -> [] N {
     SIZE_T :: size_of(T);
     #assert size_of(T) == size_of(N) "The types must be the same size.";
 
-    copied := NewArray(arr.count, N, initialized = false);
+    copied := NewArray(arr.count, N, initialize = false);
     memcpy(copied.data, arr.data, arr.count * SIZE_T);
     return copied;
 }

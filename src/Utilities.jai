@@ -143,9 +143,9 @@ set_orthographic_size :: (size: Point2) {
     koda.orthographic_size_override = size;
 }
 
-set_orthographic_size_scope :: (size: Point2) #expand {
+set_orthographic_size_scope :: (size: Point2, caller := #scope_caller) #expand {
     old_size := koda.orthographic_size_override;
-    `defer set_orthographic_size(old_size);
+    defer,scope(caller) set_orthographic_size(old_size);
 
     set_orthographic_size(size);
 }

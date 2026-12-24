@@ -174,6 +174,7 @@ koda: struct {
     cull_face: bool = true;
     cull_face_mode: CullFaceMode = .Back;
     can_render: bool = true;
+    screen_framebuffer_override: u32;
 };
 
 get_static_sprite :: () -> *Sprite {

@@ -291,7 +291,7 @@ framebuffer_bind_write :: (pass: FramebufferPass($c, $depth, $dr, $m), mask: Cle
 }
 
 framebuffer_bind_write_screen :: (mask: ClearMask = .All) {
-    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, koda.screen_framebuffer_override);
     glViewport(0, 0, xx koda.width, xx koda.height);
 
     screen_channel :: PixelFormat.[.RGBA8];

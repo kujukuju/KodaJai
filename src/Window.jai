@@ -652,9 +652,9 @@ set_front_face_ccw :: (ccw: bool) {
     }
 }
 
-set_front_face_ccw_scope :: (ccw: bool) #expand {
+set_front_face_ccw_scope :: (ccw: bool, caller := #scope_caller) #expand {
     old_ccw := get_front_face_ccw();
-    `defer set_front_face_ccw(old_ccw);
+    defer,scope(caller) set_front_face_ccw(old_ccw);
 
     set_front_face_ccw(ccw);
 }
@@ -699,13 +699,13 @@ set_polygon_mode :: (mode: PolygonMode) {
     glPolygonMode(GL_FRONT_AND_BACK, gl_mode);
 }
 
-set_polygon_mode_scope :: (mode: PolygonMode) #expand {
+set_polygon_mode_scope :: (mode: PolygonMode, caller := #scope_caller) #expand {
     old_polygon_mode: [2] s32;
     glGetIntegerv(GL_FRONT, *old_polygon_mode[0]);
     glGetIntegerv(GL_BACK, *old_polygon_mode[1]);
 
-    `defer glPolygonMode(GL_FRONT, cast(u32) old_polygon_mode[0]);
-    `defer glPolygonMode(GL_BACK, cast(u32) old_polygon_mode[1]);
+    defer,scope(caller) glPolygonMode(GL_FRONT, cast(u32) old_polygon_mode[0]);
+    defer,scope(caller) glPolygonMode(GL_BACK, cast(u32) old_polygon_mode[1]);
 
     set_polygon_mode(mode);
 }
@@ -767,9 +767,9 @@ set_depth_func :: (func: DepthFunc) {
     }
 }
 
-set_depth_func_scope :: (func: DepthFunc) #expand {
+set_depth_func_scope :: (func: DepthFunc, caller := #scope_caller) #expand {
     old_func := get_depth_func();
-    `defer set_depth_func(old_func);
+    defer,scope(caller) set_depth_func(old_func);
 
     set_depth_func(func);
 }
@@ -788,9 +788,9 @@ set_color_write :: (enabled: bool) {
     }
 }
 
-set_color_write_scope :: (enabled: bool) #expand {
+set_color_write_scope :: (enabled: bool, caller := #scope_caller) #expand {
     old_enabled := get_color_write();
-    `defer set_color_write(old_enabled);
+    defer,scope(caller) set_color_write(old_enabled);
 
     set_color_write(enabled);
 }
@@ -809,9 +809,9 @@ set_depth_write :: (enabled: bool) {
     }
 }
 
-set_depth_write_scope :: (enabled: bool) #expand {
+set_depth_write_scope :: (enabled: bool, caller := #scope_caller) #expand {
     old_enabled := get_depth_write();
-    `defer set_depth_write(old_enabled);
+    defer,scope(caller) set_depth_write(old_enabled);
 
     set_depth_write(enabled);
 }
@@ -830,9 +830,9 @@ set_depth_test :: (enabled: bool) {
     }
 }
 
-set_depth_test_scope :: (enabled: bool) #expand {
+set_depth_test_scope :: (enabled: bool, caller := #scope_caller) #expand {
     old_enabled := get_depth_test();
-    `defer set_depth_test(old_enabled);
+    defer,scope(caller) set_depth_test(old_enabled);
 
     set_depth_test(enabled);
 }
@@ -851,9 +851,9 @@ set_blend :: (enabled: bool) {
     }
 }
 
-set_blend_scope :: (enabled: bool) #expand {
+set_blend_scope :: (enabled: bool, caller := #scope_caller) #expand {
     old_enabled := get_blend();
-    `defer set_blend(old_enabled);
+    defer,scope(caller) set_blend(old_enabled);
 
     set_blend(enabled);
 }
@@ -911,9 +911,9 @@ set_blend_equation :: (equation: BlendEquation) {
     glBlendEquation(real_equation);
 }
 
-set_blend_equation_scope :: (equation: BlendEquation) #expand {
+set_blend_equation_scope :: (equation: BlendEquation, caller := #scope_caller) #expand {
     old_rgb, old_alpha := get_blend_equation_separate();
-    `defer set_blend_equation_separate(old_rgb, old_alpha);
+    defer,scope(caller) set_blend_equation_separate(old_rgb, old_alpha);
 
     set_blend_equation(equation);
 }
@@ -937,9 +937,9 @@ set_blend_equation_separate :: (rgb: BlendEquation, alpha: BlendEquation) {
     glBlendEquationSeparate(real_rgb, real_alpha);
 }
 
-set_blend_equation_separate_scope :: (rgb: BlendEquation, alpha: BlendEquation) #expand {
+set_blend_equation_separate_scope :: (rgb: BlendEquation, alpha: BlendEquation, caller := #scope_caller) #expand {
     old_rgb, old_alpha := get_blend_equation_separate();
-    `defer set_blend_equation_separate(old_rgb, old_alpha);
+    defer,scope(caller) set_blend_equation_separate(old_rgb, old_alpha);
 
     set_blend_equation_separate(rgb, alpha);
 }
@@ -1027,9 +1027,9 @@ set_blend_func :: (src: BlendFunc, dst: BlendFunc) {
     glBlendFunc(real_src, real_dst);
 }
 
-set_blend_func_scope :: (src: BlendFunc, dst: BlendFunc) #expand {
+set_blend_func_scope :: (src: BlendFunc, dst: BlendFunc, caller := #scope_caller) #expand {
     old_src_color, old_dst_color, old_src_alpha, old_dst_alpha := get_blend_func_separate();
-    `defer set_blend_func_separate(old_src_color, old_dst_color, old_src_alpha, old_dst_alpha);
+    defer,scope(caller) set_blend_func_separate(old_src_color, old_dst_color, old_src_alpha, old_dst_alpha);
 
     set_blend_func(src, dst);
 }
@@ -1063,9 +1063,9 @@ set_blend_func_separate :: (src_color: BlendFunc, dst_color: BlendFunc, src_alph
     glBlendFuncSeparate(real_src_color, real_dst_color, real_src_alpha, real_dst_alpha);
 }
 
-set_blend_func_separate_scope :: (src_color: BlendFunc, dst_color: BlendFunc, src_alpha: BlendFunc, dst_alpha: BlendFunc) #expand {
+set_blend_func_separate_scope :: (src_color: BlendFunc, dst_color: BlendFunc, src_alpha: BlendFunc, dst_alpha: BlendFunc, caller := #scope_caller) #expand {
     old_src_color, old_dst_color, old_src_alpha, old_dst_alpha := get_blend_func_separate();
-    `defer set_blend_func_separate(old_src_color, old_dst_color, old_src_alpha, old_dst_alpha);
+    defer,scope(caller) set_blend_func_separate(old_src_color, old_dst_color, old_src_alpha, old_dst_alpha);
 
     set_blend_func_separate(src_color, dst_color, src_alpha, dst_alpha);
 }
@@ -1085,9 +1085,9 @@ set_cull_face :: (enabled: bool) {
     }
 }
 
-set_cull_face_scope :: (enabled: bool) #expand {
+set_cull_face_scope :: (enabled: bool, caller := #scope_caller) #expand {
     old_enabled := get_cull_face();
-    `defer set_cull_face(old_enabled);
+    defer,scope(caller) set_cull_face(old_enabled);
 
     set_cull_face(enabled);
 }
@@ -1133,9 +1133,9 @@ set_cull_face_mode :: (value: CullFaceMode) {
     glCullFace(cull_face_mode);
 }
 
-set_cull_face_mode_scope :: (value: CullFaceMode) #expand {
+set_cull_face_mode_scope :: (value: CullFaceMode, caller := #scope_caller) #expand {
     old_value := get_cull_face_mode();
-    `defer set_cull_face_mode(old_value);
+    defer,scope(caller) set_cull_face_mode(old_value);
 
     set_cull_face_mode(value);
 }
@@ -1187,18 +1187,18 @@ set_scissor_test :: (enabled: bool, top_left: Point2, dimensions: Point2) {
     glScissor(cast(s32) physical_top_left.x, cast(s32) (koda.height - physical_bottom_right.y), cast(u32) physical_dimensions.x, cast(u32) physical_dimensions.y);
 }
 
-set_scissor_test_scope :: (enabled: bool) #expand {
+set_scissor_test_scope :: (enabled: bool, caller := #scope_caller) #expand {
     old_enabled := get_scissor_test();
-    `defer set_scissor_test(old_enabled);
+    defer,scope(caller) set_scissor_test(old_enabled);
 
     set_scissor_test(enabled);
 }
 
-set_scissor_test_scope :: (enabled: bool, top_left: Point2, dimensions: Point2) #expand {
+set_scissor_test_scope :: (enabled: bool, top_left: Point2, dimensions: Point2, caller := #scope_caller) #expand {
     old_enabled := glIsEnabled(GL_SCISSOR_TEST);
     old_box: [4] s32;
     glGetIntegerv(GL_SCISSOR_BOX, old_box.data);
-    `defer {
+    defer,scope(caller) {
         set_scissor_test(old_enabled);
         glScissor(old_box[0], old_box[1], cast(u32) old_box[2], cast(u32) old_box[3]);
     };
@@ -1218,9 +1218,9 @@ set_view :: (view: Matrix4) {
     koda.view = view;
 }
 
-set_view_scope :: (view: Matrix4) #expand {
+set_view_scope :: (view: Matrix4, caller := #scope_caller) #expand {
     old_view := get_view();
-    `defer set_view(old_view);
+    defer,scope(caller) set_view(old_view);
     set_view(view);
 }
 
@@ -1376,6 +1376,8 @@ time_slice_ms :: 2;
 MINIMUM_GL_MAJOR_VERSION: s32 : 4;
 #if OS == .MACOS {
     MINIMUM_GL_MINOR_VERSION: s32 : 1;
+} else #if OS == .LINUX {
+    MINIMUM_GL_MINOR_VERSION: s32 : 3;
 } else {
     MINIMUM_GL_MINOR_VERSION: s32 : 4;
 }
